@@ -97,12 +97,24 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* commission form */
-#commission{margin:96px var(--pad) 0;padding:clamp(32px,6vw,80px);border-radius:28px;background:var(--surface,#111111);color:var(--text,#ffffff);border:1px solid #ffffff2a;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
-#commission h2{margin:10px 0 16px}
-#commission .intro p{color:#dcdcdc;max-width:40ch;font-size:18px}
-.commission-form{display:grid;gap:14px}
-.commission-form input,.commission-form textarea{width:100%;background:#000000;color:var(--text,#ffffff);border:1px solid var(--line,#ffffff1c);border-radius:16px;padding:16px 20px;font:inherit}
-.commission-form textarea{min-height:140px;resize:vertical}
+#commission{position:relative;overflow:hidden;margin:64px var(--pad) 0;padding:clamp(22px,3.5vw,40px);border-radius:22px;background:#111111e6;color:var(--text,#ffffff);border:1px solid #ffffff2a;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+#commission>*{position:relative;z-index:1}
+#commission>.floats{position:absolute;inset:0;z-index:0;display:grid;align-content:center;gap:14px;pointer-events:none;overflow:hidden}
+#commission>.floats[hidden]{display:none}
+#commission h2{margin:8px 0 10px;font-size:clamp(26px,3vw,36px)}
+#commission .intro p{color:#dcdcdc;max-width:40ch;font-size:15px}
+#commission .open{display:inline-block;font-weight:bold;font-size:14px;background:var(--text,#ffffff);color:#000000;padding:6px 12px;border-radius:99px;margin-bottom:10px}
+.float-row{display:flex;gap:14px;width:max-content;animation:float-left 40s linear infinite}
+.float-row.rev{animation-name:float-right}
+.float-row figure{margin:0;flex:none;width:280px;background:#000000;border:1px solid var(--line,#ffffff1c);border-radius:14px;padding:12px 14px;opacity:.5}
+.float-row blockquote{margin:0;font-size:13px;color:#dcdcdc}
+.float-row figcaption{font:bold 10px Consolas,monospace;text-transform:uppercase;letter-spacing:.16em;color:var(--a1,#d6d6d6);margin-top:6px}
+@keyframes float-left{to{transform:translateX(-50%)}}
+@keyframes float-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.float-row{animation:none}}
+.commission-form{display:grid;gap:10px}
+.commission-form input,.commission-form textarea{width:100%;background:#000000;color:var(--text,#ffffff);border:1px solid var(--line,#ffffff1c);border-radius:12px;padding:12px 16px;font:inherit}
+.commission-form textarea{min-height:96px;resize:vertical}
 .commission-form input::placeholder,.commission-form textarea::placeholder{color:var(--muted,#a8a8a8);opacity:1}
 .commission-form .file{color:var(--muted,#a8a8a8);font-size:14px}
 .commission-form .file input{margin-top:8px;padding:12px;background:#000000;color:var(--text,#ffffff)}
@@ -135,9 +147,11 @@ body:has(dialog[open]){overflow:hidden}
 <section id="hire"><div><span class="label">About me</span><h2>Hire Me!</h2><p>I've been building on Roblox for 3.5 years.</p></div><div class="contact"><div><span>Discord</span><b>@salmon031_71528</b></div><div><span>Roblox</span><b>@BoomCorMi</b></div><div><span>Discord server</span><b><a href="https://discord.gg/CmyVPxfxs" target="_blank" rel="noopener" style="border-bottom:1px solid #ffffff66">discord.gg/CmyVPxfxs</a></b></div></div></section>
 
 <section id="commission">
+  <div class="floats" aria-hidden="true" hidden></div>
   <div class="intro">
     <span class="label">Commission</span>
     <h2>Request a build</h2>
+    <span class="open">Fast and open to commissions.</span>
     <p>Tell me what you want, and add reference images if you have them. A Discord handle is required so I can reply.</p>
   </div>
   <form id="commission-form" class="commission-form">
@@ -169,6 +183,29 @@ all('[download]').forEach(a=>a.href=a.closest('article').querySelector('img').sr
 </script>
 <script>
 (() => {
+  // Real testimonials only, as { text, by } objects. The strip stays hidden while this list is empty.
+  const TESTIMONIALS = [];
+  const floats = document.querySelector("#commission .floats");
+  if (TESTIMONIALS.length) {
+    const makeRow = (reverse) => {
+      const row = document.createElement("div");
+      row.className = reverse ? "float-row rev" : "float-row";
+      for (let copy = 0; copy < 2; copy++) {
+        for (const t of TESTIMONIALS) {
+          const fig = document.createElement("figure");
+          const quote = document.createElement("blockquote");
+          quote.textContent = t.text;
+          const by = document.createElement("figcaption");
+          by.textContent = t.by;
+          fig.append(quote, by);
+          row.append(fig);
+        }
+      }
+      return row;
+    };
+    floats.append(makeRow(false), makeRow(true));
+    floats.hidden = false;
+  }
   const RELAY_URL = "https://commission-relay.samai1212g-256.workers.dev"; // filled in after deploy
   const form = document.getElementById("commission-form");
   const statusEl = document.getElementById("commission-status");
