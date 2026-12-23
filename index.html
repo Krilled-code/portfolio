@@ -184,9 +184,7 @@ all('[download]').forEach(a=>a.href=a.closest('article').querySelector('img').sr
 <script>
 (() => {
   // Real testimonials only, as { text } objects; "by" is optional and defaults to Anonymous. The strip stays hidden while this list is empty.
-  const TESTIMONIALS = [
-    { text: "Fast and open to big revisions." },
-  ];
+  const TESTIMONIALS = [];
   const floats = document.querySelector("#commission .floats");
   if (TESTIMONIALS.length) {
     const makeRow = (reverse) => {
