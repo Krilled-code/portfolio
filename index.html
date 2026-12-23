@@ -95,6 +95,21 @@ body:has(dialog[open]){overflow:hidden}
  footer{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* commission form */
+#commission{margin:96px var(--pad) 0;padding:clamp(32px,6vw,80px);border-radius:28px;background:var(--surface,#111111);color:var(--text,#ffffff);border:1px solid #ffffff2a;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+#commission h2{margin:10px 0 16px}
+#commission .intro p{color:#dcdcdc;max-width:40ch;font-size:18px}
+.commission-form{display:grid;gap:14px}
+.commission-form input,.commission-form textarea{width:100%;background:#000000;color:var(--text,#ffffff);border:1px solid var(--line,#ffffff1c);border-radius:16px;padding:16px 20px;font:inherit}
+.commission-form textarea{min-height:140px;resize:vertical}
+.commission-form input::placeholder,.commission-form textarea::placeholder{color:var(--muted,#a8a8a8);opacity:1}
+.commission-form .file{color:var(--muted,#a8a8a8);font-size:14px}
+.commission-form .file input{margin-top:8px;padding:12px;background:#000000;color:var(--text,#ffffff)}
+.commission-form .file input::file-selector-button{background:#1a1a1a;color:var(--text,#ffffff);border:1px solid #ffffff2a}
+.commission-form button{justify-self:start;cursor:pointer}
+#commission-status{color:var(--muted,#a8a8a8)}
+@media(max-width:900px){#commission{grid-template-columns:1fr}}
 </style>
 </head><body>
 <header><strong><svg viewBox="0 0 32 34" aria-hidden="true"><path fill="#ffffff" d="M16 0 31 8 16 16 1 8Z"></path><path fill="#bdbdbd" d="M1 10 15 18V34L1 26Z"></path><path fill="#fff1da" d="M31 10 17 18V34L31 26Z"></path></svg>BoomCorMi</strong><nav><a href="#work">Work</a><a href="#prices">Prices</a><a class="pill" href="#hire">Hire Me!</a></nav></header>
@@ -119,6 +134,25 @@ body:has(dialog[open]){overflow:hidden}
 
 <section id="hire"><div><span class="label">About me</span><h2>Hire Me!</h2><p>I've been building on Roblox for 3.5 years.</p></div><div class="contact"><div><span>Discord</span><b>@salmon031_71528</b></div><div><span>Roblox</span><b>@BoomCorMi</b></div><div><span>Discord server</span><b><a href="https://discord.gg/CmyVPxfxs" target="_blank" rel="noopener" style="border-bottom:1px solid #ffffff66">discord.gg/CmyVPxfxs</a></b></div></div></section>
 
+<section id="commission">
+  <div class="intro">
+    <span class="label">Commission</span>
+    <h2>Request a build</h2>
+    <p>Tell me what you want, and add reference images if you have them. A Discord handle is required so I can reply.</p>
+  </div>
+  <form id="commission-form" class="commission-form">
+    <input name="name" placeholder="Your name (optional)" maxlength="100">
+    <input name="discord" placeholder="Your Discord handle (required)" required maxlength="100">
+    <textarea name="details" placeholder="What would you like commissioned?" required maxlength="1000"></textarea>
+    <label class="file">Reference images (optional, up to 4, 8 MB total)
+      <input name="images" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple>
+    </label>
+    <input name="website" tabindex="-1" autocomplete="off" style="display:none">
+    <button class="btn main" type="submit">Send request</button>
+    <p id="commission-status"></p>
+  </form>
+</section>
+
 <footer><span>@BoomCorMi / Roblox Studio</span><a href="#">Back to top ↑</a></footer>
 
 <dialog aria-label="Project viewer"><img alt=""><div class="row"><h3></h3><aside><button aria-label="Previous">←</button><button aria-label="Next">→</button><button>Close ✕</button></aside></div><p></p></dialog>
@@ -132,5 +166,32 @@ function step(n){do{index=(index+n+cards.length)%cards.length}while(cards[index]
 all('dialog button').forEach((b,i)=>b.onclick=()=>i===2?d.close():step(i?1:-1))
 d.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
 all('[download]').forEach(a=>a.href=a.closest('article').querySelector('img').src)
+</script>
+<script>
+(() => {
+  const RELAY_URL = "https://commission-relay.samai1212g-256.workers.dev"; // filled in after deploy
+  const form = document.getElementById("commission-form");
+  const statusEl = document.getElementById("commission-status");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const files = [...form.querySelector('input[name="images"]').files];
+    if (files.length > 4 || files.reduce((sum, f) => sum + f.size, 0) > 8 * 1024 * 1024) {
+      statusEl.textContent = "Up to 4 images, 8 MB total.";
+      return;
+    }
+    statusEl.textContent = "Sending...";
+    try {
+      const res = await fetch(RELAY_URL, { method: "POST", body: new FormData(form) });
+      if (res.ok) {
+        form.reset();
+        statusEl.textContent = "Thanks! Your request was sent.";
+      } else {
+        statusEl.textContent = (await res.text()) || "Something went wrong. Please try again.";
+      }
+    } catch {
+      statusEl.textContent = "Couldn't reach the form service. Please try again.";
+    }
+  });
+})();
 </script>
 </body></html>
