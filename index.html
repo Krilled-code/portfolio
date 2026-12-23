@@ -106,7 +106,7 @@ body:has(dialog[open]){overflow:hidden}
 #commission .open{display:inline-block;font-weight:bold;font-size:14px;background:var(--text,#ffffff);color:#000000;padding:6px 12px;border-radius:99px;margin-bottom:10px}
 .float-row{display:flex;gap:14px;width:max-content;animation:float-left 40s linear infinite}
 .float-row.rev{animation-name:float-right}
-.float-row figure{margin:0;flex:none;width:280px;background:#000000;border:1px solid var(--line,#ffffff1c);border-radius:14px;padding:12px 14px;opacity:.5}
+.float-row figure{margin:0;flex:none;width:280px;background:#000000;border:1px solid var(--line,#ffffff1c);border-radius:14px;padding:12px 14px;opacity:.28}
 .float-row blockquote{margin:0;font-size:13px;color:#dcdcdc}
 .float-row figcaption{font:bold 10px Consolas,monospace;text-transform:uppercase;letter-spacing:.16em;color:var(--a1,#d6d6d6);margin-top:6px}
 @keyframes float-left{to{transform:translateX(-50%)}}
@@ -183,8 +183,10 @@ all('[download]').forEach(a=>a.href=a.closest('article').querySelector('img').sr
 </script>
 <script>
 (() => {
-  // Real testimonials only, as { text, by } objects. The strip stays hidden while this list is empty.
-  const TESTIMONIALS = [];
+  // Real testimonials only, as { text } objects; "by" is optional and defaults to Anonymous. The strip stays hidden while this list is empty.
+  const TESTIMONIALS = [
+    { text: "Fast and open to big revisions." },
+  ];
   const floats = document.querySelector("#commission .floats");
   if (TESTIMONIALS.length) {
     const makeRow = (reverse) => {
@@ -196,7 +198,7 @@ all('[download]').forEach(a=>a.href=a.closest('article').querySelector('img').sr
           const quote = document.createElement("blockquote");
           quote.textContent = t.text;
           const by = document.createElement("figcaption");
-          by.textContent = t.by;
+          by.textContent = t.by || "Anonymous";
           fig.append(quote, by);
           row.append(fig);
         }
