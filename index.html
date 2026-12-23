@@ -7,7 +7,7 @@ a,button{color:inherit;text-decoration:none;cursor:pointer}button{border:0;backg
 h1,h2,h3,p{margin:0}img{display:block;width:100%}
 .label{font:bold 12px Consolas,monospace;text-transform:uppercase;letter-spacing:.18em;color:var(--a1)}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-section[id]{scroll-margin-top:80px}
+section[id],.group{scroll-margin-top:80px}
 
 /* nav */
 header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);background:#000000b3;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -36,9 +36,12 @@ nav a{color:var(--muted);transition:color .2s}nav a:hover{color:var(--text)}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
 h2{font:900 clamp(34px,5vw,72px)/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.05em;margin-top:10px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;border:1px solid var(--line);color:var(--muted);transition:.2s}
-.filters button:hover{color:var(--text);border-color:#ffffff55}
-.filters button[aria-pressed=true]{background:var(--text);color:#1a1020;border-color:var(--text)}
+.filters a{padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;border:1px solid var(--line);color:var(--muted);transition:.2s}
+.filters a:hover{color:var(--text);border-color:#ffffff55}
+.group+.group{margin-top:96px}
+.group>h3{font-size:clamp(26px,3vw,44px);letter-spacing:-.04em;line-height:1.1;padding-bottom:16px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+h4{margin:0 0 18px}.grid+h4{margin-top:56px}
+@media(min-width:901px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
 article{position:relative}
 article>button{position:relative;display:block;overflow:hidden;width:100%;border-radius:8px}
@@ -114,21 +117,36 @@ body:has(dialog[open]){overflow:hidden}
 </head><body>
 <header><strong><svg viewBox="0 0 32 34" aria-hidden="true"><path fill="#ffffff" d="M16 0 31 8 16 16 1 8Z"></path><path fill="#bdbdbd" d="M1 10 15 18V34L1 26Z"></path><path fill="#fff1da" d="M31 10 17 18V34L31 26Z"></path></svg>BoomCorMi</strong><nav><a href="#work">Work</a><a href="#prices">Prices</a><a class="pill" href="#hire">Hire Me!</a></nav></header>
 
-<div class="hero"><span class="label">Roblox builder &nbsp;/&nbsp; @BoomCorMi</span><h1>I build Roblox <span class="grad">maps.</span></h1><p>Terrain, props, creature models and animated scenes too. A full map takes me 1–2 days. A smaller model, like a sword, takes 0.5 to 2 hours.</p><div class="btns"><a class="btn main" href="#hire">Hire Me! <b>→</b></a><a class="btn" href="#work" data-f="0">See the builds <b>↓</b></a></div>
+<div class="hero"><span class="label">Roblox builder &nbsp;/&nbsp; @BoomCorMi</span><h1>I build Roblox <span class="grad">maps.</span></h1><p>Terrain, props, creature models and animated scenes too. A full map takes me 1–2 days. A smaller model, like a sword, takes 0.5 to 2 hours.</p><div class="btns"><a class="btn main" href="#hire">Hire Me! <b>→</b></a><a class="btn" href="#work">See the builds <b>↓</b></a></div>
 <div class="stats"><div><b>3.5 years</b><span>building on Roblox</span></div><div><b>1–2 days</b><span>for a full map</span></div><div><b>0.5–2 hours</b><span>for a small model</span></div></div></div>
 
-<section id="work"><div class="head"><div><span class="label">Portfolio</span><h2>My work</h2></div><div class="filters"><button aria-pressed="true">All work</button><button aria-pressed="false">Builds</button><button aria-pressed="false">Models &amp; motion</button></div></div><div class="grid">
-<article data-k="b"><button aria-label="Enlarge Cliffside Cafe"><img src="assets/cafe-exterior.webp" alt="Cliffside cafe exterior"><i>&#8599;</i></button><div class="cap"><small>01 &nbsp;/&nbsp; Exterior</small><h3>Cliffside Caf&eacute;</h3><p>A wooden caf&eacute; on a sea cliff. It has a wraparound deck and stone stairs. The exterior and interior took about 2 hours.</p></div></article><article data-k="b"><button aria-label="Enlarge Cafe Interior"><img src="assets/cafe-interior.webp" alt="Cafe interior"><i>&#8599;</i></button><div class="cap"><small>02 &nbsp;/&nbsp; Interior</small><h3>Caf&eacute; Interior</h3><p>The inside of the same caf&eacute;: a counter, a loft and a view of the sea.</p></div></article>
-<article data-k="m"><button aria-label="Enlarge Chara’s knife"><img src="assets/chara-s-knife.gif" alt="Chara’s knife"><i>↗</i></button><div class="cap"><small>03 &nbsp;/&nbsp; Animated texture</small><h3>Chara’s knife</h3><p>Animation By Me. Took about an hour.</p><a download="Chara-Knife.gif">Download knife GIF ↓</a></div></article>
-<article data-k="m" class="chara"><button aria-label="Enlarge Chara"><img src="assets/chara.gif" alt="Chara"><i>↗</i></button><div class="cap"><small>04 &nbsp;/&nbsp; Character model</small><h3>Chara</h3><p>A Chara model I made. Took about 2 hours.</p><a download="Chara-Idle.gif">Download idle GIF ↓</a></div></article>
-<article data-k="m"><button aria-label="Enlarge Waterfall"><img src="assets/kohaku-falls.gif" alt="Waterfall"><i>↗</i></button><div class="cap"><small>05 &nbsp;/&nbsp; Animated build</small><h3>Waterfall</h3><p>No particle emitters. I animated the parts with scripts. Took about 3 hours.</p><a download="Kohaku-Falls.gif">Download falls GIF ↓</a></div></article>
-<article data-k="m" class="chara"><button aria-label="Enlarge Kusanagi"><img src="assets/kusanagi.webp" alt="Kusanagi"><i>↗</i></button><div class="cap"><small>06 &nbsp;/&nbsp; Weapon model</small><h3>Kusanagi</h3><p>Kusanagi Model from Naruto. Took half an hour.</p></div></article>
-<article data-k="m"><button aria-label="Enlarge Snow Town"><img src="assets/snow-town.gif" alt="Snow Town"><i>↗</i></button><div class="cap"><small>07 &nbsp;/&nbsp; Animated build</small><h3>Snow Town</h3><p>Took 3 hours, animated with scripts.</p><a download="Snow-Town.gif">Download GIF ↓</a></div></article>
-<article data-k="b"><button aria-label="Enlarge Sunset Castle"><img src="assets/sunset-castle.gif" alt="Sunset Castle"><i>↗</i></button><div class="cap"><small>08 &nbsp;/&nbsp; Castle</small><h3>Sunset Castle</h3><p>Took 17 hours, animated with scripts.</p><a download="Sunset-Castle.gif">Download GIF ↓</a></div></article>
-<article data-k="m" class="chara"><button aria-label="Enlarge Gilded Katana"><img src="assets/gilded-katana.webp" alt="Gilded Katana"><i>↗</i></button><div class="cap"><small>09 &nbsp;/&nbsp; Weapon model</small><h3>Gilded Katana</h3><p>Took an hour.</p></div></article><article data-k="m"><button aria-label="Enlarge Tavern"><img src="assets/tavern.gif" alt="Tavern"><i>↗</i></button><div class="cap"><small>10 &nbsp;/&nbsp; Animated build</small><h3>Tavern</h3><p>Took 4 hours</p><a download="Tavern.gif">Download GIF ↓</a></div></article>
-<article data-k="m"><button aria-label="Enlarge Golden Bird"><img src="assets/golden-bird.gif" alt="Golden Bird"><i>&#8599;</i></button><div class="cap"><small>11 &nbsp;/&nbsp; Animated build</small><h3>Golden Bird</h3><p>Took 5 hours, animated with scripts.</p><a download="Golden-Bird.gif">Download GIF &#8595;</a></div></article>
-<article data-k="m"><button aria-label="Enlarge Aquarium Reef"><img src="assets/aquarium-reef.gif" alt="Aquarium Reef"><i>&#8599;</i></button><div class="cap"><small>12 &nbsp;/&nbsp; Animated build</small><h3>Aquarium Reef</h3><p>Took 7.5 hours, animated with scripts.</p><a download="Aquarium-Reef.gif">Download GIF &#8595;</a></div></article>
-</div></section>
+<section id="work"><div class="head"><div><span class="label">Portfolio</span><h2>My work</h2></div><div class="filters"><a href="#weapons">Weapons and Motion</a><a href="#creatures">Characters and Creatures</a><a href="#builds">General Builds</a></div></div>
+<div class="group" id="weapons"><h3>Weapons and Motion</h3>
+<h4 class="label">Weapon models</h4>
+<div class="grid three">
+<article class="chara"><button aria-label="Enlarge Kusanagi"><img src="assets/kusanagi.webp" alt="Kusanagi"><i>↗</i></button><div class="cap"><small>01 &nbsp;/&nbsp; Weapon model</small><h3>Kusanagi</h3><p>Kusanagi Model from Naruto. Took half an hour.</p></div></article>
+<article class="chara"><button aria-label="Enlarge Gilded Katana"><img src="assets/gilded-katana.webp" alt="Gilded Katana"><i>↗</i></button><div class="cap"><small>02 &nbsp;/&nbsp; Weapon model</small><h3>Gilded Katana</h3><p>Took an hour.</p></div></article>
+<article><button aria-label="Enlarge Chara’s knife"><img src="assets/chara-s-knife.gif" alt="Chara’s knife"><i>↗</i></button><div class="cap"><small>03 &nbsp;/&nbsp; Animated texture</small><h3>Chara’s knife</h3><p>Animation By Me. Took about an hour.</p><a download="Chara-Knife.gif">Download knife GIF ↓</a></div></article>
+</div>
+<h4 class="label">Animated scenes</h4>
+<div class="grid">
+<article><button aria-label="Enlarge Sunset Castle"><img src="assets/sunset-castle.gif" alt="Sunset Castle"><i>↗</i></button><div class="cap"><small>04 &nbsp;/&nbsp; Castle</small><h3>Sunset Castle</h3><p>Took 17 hours, animated with scripts.</p><a download="Sunset-Castle.gif">Download GIF ↓</a></div></article>
+<article><button aria-label="Enlarge Waterfall"><img src="assets/kohaku-falls.gif" alt="Waterfall"><i>↗</i></button><div class="cap"><small>05 &nbsp;/&nbsp; Animated build</small><h3>Waterfall</h3><p>No particle emitters. I animated the parts with scripts. Took about 3 hours.</p><a download="Kohaku-Falls.gif">Download falls GIF ↓</a></div></article>
+<article><button aria-label="Enlarge Snow Town"><img src="assets/snow-town.gif" alt="Snow Town"><i>↗</i></button><div class="cap"><small>06 &nbsp;/&nbsp; Animated build</small><h3>Snow Town</h3><p>Took 3 hours, animated with scripts.</p><a download="Snow-Town.gif">Download GIF ↓</a></div></article>
+<article><button aria-label="Enlarge Tavern"><img src="assets/tavern.gif" alt="Tavern"><i>↗</i></button><div class="cap"><small>07 &nbsp;/&nbsp; Animated build</small><h3>Tavern</h3><p>Took 4 hours</p><a download="Tavern.gif">Download GIF ↓</a></div></article>
+<article><button aria-label="Enlarge Aquarium Reef"><img src="assets/aquarium-reef.gif" alt="Aquarium Reef"><i>&#8599;</i></button><div class="cap"><small>08 &nbsp;/&nbsp; Animated build</small><h3>Aquarium Reef</h3><p>Took 7.5 hours, animated with scripts.</p><a download="Aquarium-Reef.gif">Download GIF &#8595;</a></div></article>
+<article><button aria-label="Enlarge Golden Bird"><img src="assets/golden-bird.gif" alt="Golden Bird"><i>&#8599;</i></button><div class="cap"><small>09 &nbsp;/&nbsp; Animated build</small><h3>Golden Bird</h3><p>Took 5 hours, animated with scripts.</p><a download="Golden-Bird.gif">Download GIF &#8595;</a></div></article>
+</div></div>
+<div class="group" id="creatures"><h3>Character and Creature Models</h3>
+<div class="grid">
+<article class="chara"><button aria-label="Enlarge Chara"><img src="assets/chara.gif" alt="Chara"><i>↗</i></button><div class="cap"><small>10 &nbsp;/&nbsp; Character model</small><h3>Chara</h3><p>A Chara model I made. Took about 2 hours.</p><a download="Chara-Idle.gif">Download idle GIF ↓</a></div></article>
+</div></div>
+<div class="group" id="builds"><h3>General Builds</h3>
+<div class="grid">
+<article><button aria-label="Enlarge Cliffside Cafe"><img src="assets/cafe-exterior.webp" alt="Cliffside cafe exterior"><i>&#8599;</i></button><div class="cap"><small>11 &nbsp;/&nbsp; Exterior</small><h3>Cliffside Caf&eacute;</h3><p>A wooden caf&eacute; on a sea cliff. It has a wraparound deck and stone stairs. The exterior and interior took about 2 hours.</p></div></article>
+<article><button aria-label="Enlarge Cafe Interior"><img src="assets/cafe-interior.webp" alt="Cafe interior"><i>&#8599;</i></button><div class="cap"><small>12 &nbsp;/&nbsp; Interior</small><h3>Caf&eacute; Interior</h3><p>The inside of the same caf&eacute;: a counter, a loft and a view of the sea.</p></div></article>
+</div></div>
+</section>
 
 <section id="prices"><div class="head"><div><span class="label">Prices</span><h2>Pricing <span class="grad">(Robux)</span></h2></div></div><div class="plist"><div><span>Small prop</span><b>150 R$</b><em>Weapons, etc.</em><em>Less than an hour for small props such as weapons</em></div><div><span>Large prop</span><b>750 R$</b></div><div><span>Character model</span><b>900 R$</b></div><div><span>Creature model</span><b>1,200&#8211;2,500 R$</b><em>Takes 3&#8211;8 hours, depending on the creature model.</em></div><div><span>Medium map</span><b>4,000 R$</b></div><div class="feat"><span>Big map</span><b>10,000 R$</b><em>Starting price</em></div><div><span>Models with Interiors</span><b>800&#8211;1,250 R$</b><em>Scales with size, detail, etc.</em></div></div><p class="note">Prices are negotiable. Each order includes 2 revisions (small changes to the finished work).</p></section>
 
@@ -157,12 +175,10 @@ body:has(dialog[open]){overflow:hidden}
 
 <dialog aria-label="Project viewer"><img alt=""><div class="row"><h3></h3><aside><button aria-label="Previous">←</button><button aria-label="Next">→</button><button>Close ✕</button></aside></div><p></p></dialog>
 <script>
-const all=s=>Array.from(document.querySelectorAll(s)),cards=all('article'),filters=all('.filters button'),d=document.querySelector('dialog');let index=0
-function filter(n){filters.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));cards.forEach(c=>c.hidden=n===1?c.dataset.k!=='b':n===2?c.dataset.k!=='m':false)}
-filters.forEach((b,i)=>b.onclick=()=>filter(i));all('[data-f]').forEach(a=>a.onclick=()=>filter(+a.dataset.f))
+const all=s=>Array.from(document.querySelectorAll(s)),cards=all('article'),d=document.querySelector('dialog');let index=0
 function openCard(i){index=i;let c=cards[i];d.querySelector('img').src=c.querySelector('img').src;d.querySelector('img').alt=c.querySelector('img').alt;for(let s of ['h3','p'])d.querySelector(s).textContent=c.querySelector(s).textContent;if(!d.open)d.showModal()}
 cards.forEach((c,i)=>c.querySelector('button').onclick=()=>openCard(i))
-function step(n){do{index=(index+n+cards.length)%cards.length}while(cards[index].hidden);openCard(index)}
+function step(n){index=(index+n+cards.length)%cards.length;openCard(index)}
 all('dialog button').forEach((b,i)=>b.onclick=()=>i===2?d.close():step(i?1:-1))
 d.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
 all('[download]').forEach(a=>a.href=a.closest('article').querySelector('img').src)
